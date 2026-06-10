@@ -1,0 +1,120 @@
+﻿<UserControl x:Class="MeaxMobile.Presentation.Views.Produccion.PPH.Modos.PPHGraficasView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             Background="{StaticResource BackgroundBrush}">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Tabla modelos producidos -->
+        <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2"
+                Background="White" CornerRadius="8"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1" Margin="0,0,12,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Background="{StaticResource AccentBrush}"
+                        CornerRadius="8,8,0,0">
+                    <TextBlock Text="Modelos producidos"
+                               Foreground="White" FontWeight="Bold"
+                               FontSize="12" Margin="10,0"
+                               VerticalAlignment="Center"/>
+                </Border>
+                <DataGrid x:Name="GridModelos"
+                          Grid.Row="1"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          FontSize="11"
+                          BorderThickness="0"
+                          Background="White">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Hora"   Binding="{Binding Hora}"    Width="40"/>
+                        <DataGridTextColumn Header="Modelo" Binding="{Binding Modelo}"  Width="*"/>
+                        <DataGridTextColumn Header="Piezas" Binding="{Binding PiezasOk}" Width="50"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Gráfica PPH Acumulado -->
+        <Border Grid.Row="0" Grid.Column="1"
+                Background="White" CornerRadius="8"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1" Margin="0,0,0,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}"
+                        CornerRadius="8,8,0,0" Padding="12,0">
+                    <TextBlock Text="PPH Acumulado"
+                               Foreground="White" FontWeight="Bold"
+                               FontSize="13" VerticalAlignment="Center"/>
+                </Border>
+                <lvc:CartesianChart x:Name="ChartAcumulado"
+                                    Grid.Row="1"
+                                    Series="{Binding SeriesAcumulado}"
+                                    XAxes="{Binding EjeXAcumulado}"
+                                    YAxes="{Binding EjeYAcumulado}"
+                                    Margin="8"/>
+            </Grid>
+        </Border>
+
+        <!-- Gráfica PPH por hora -->
+        <Border Grid.Row="1" Grid.Column="1"
+                Background="White" CornerRadius="8"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1" Margin="0,0,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}"
+                        CornerRadius="8,8,0,0" Padding="12,0">
+                    <DockPanel>
+                        <TextBlock Text="PPH"
+                                   Foreground="White" FontWeight="Bold"
+                                   FontSize="13" VerticalAlignment="Center"/>
+                        <!-- PPH Promedio flotante -->
+                        <Border DockPanel.Dock="Right"
+                                Background="White" CornerRadius="6"
+                                Padding="10,4" Margin="0,4,8,4">
+                            <StackPanel>
+                                <TextBlock Text="PPH Promedio"
+                                           FontSize="10" FontWeight="Bold"
+                                           Foreground="{StaticResource TextDarkBrush}"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="LblPPHPromedio"
+                                           Text="—"
+                                           FontSize="20" FontWeight="Bold"
+                                           Foreground="{StaticResource PrimaryBrush}"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </DockPanel>
+                </Border>
+                <lvc:CartesianChart x:Name="ChartPPH"
+                                    Grid.Row="1"
+                                    Series="{Binding SeriesPPH}"
+                                    XAxes="{Binding EjeXPPH}"
+                                    YAxes="{Binding EjeYPPH}"
+                                    Margin="8"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,91 @@
+﻿<UserControl x:Class="MeaxMobile.Presentation.Views.Produccion.ProduccionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Subtítulo -->
+        <TextBlock Grid.Row="0"
+                   Text="Selecciona un módulo"
+                   Foreground="{StaticResource AccentLightBrush}"
+                   FontSize="13"
+                   Margin="4,0,0,20"/>
+
+        <!-- Tarjetas de módulos -->
+        <WrapPanel Grid.Row="1"
+                   Orientation="Horizontal"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top">
+
+            <!-- MDW-P -->
+            <Button Click="BtnMdwP_Click"
+                    Style="{StaticResource ModuleCardStyle}">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="🕐" FontSize="42"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="MDW-P" FontSize="14"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Margin="0,10,0,0"/>
+                    <TextBlock Text="Tiempo de paro" FontSize="11"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </Button>
+
+            <!-- PPH -->
+            <Button Click="BtnPph_Click"
+                    Style="{StaticResource ModuleCardStyle}">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="📊" FontSize="42"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="PPH" FontSize="14"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Margin="0,10,0,0"/>
+                    <TextBlock Text="Piezas por hora" FontSize="11"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </Button>
+
+            <!-- 4M-CHANGE -->
+            <Button Click="BtnCambio4M_Click"
+                    Style="{StaticResource ModuleCardStyle}">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="🔄" FontSize="42"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="4M-CHANGE" FontSize="14"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Margin="0,10,0,0"/>
+                    <TextBlock Text="Cambios de factor" FontSize="11"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </Button>
+
+            <!-- MDW-N -->
+            <Button Click="BtnMdwN_Click"
+                    Style="{StaticResource ModuleCardStyle}">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="🖥️" FontSize="42"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="MDW-N" FontSize="14"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Margin="0,10,0,0"/>
+                    <TextBlock Text="Monitor de noche" FontSize="11"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </Button>
+
+        </WrapPanel>
+    </Grid>
+</UserControl>

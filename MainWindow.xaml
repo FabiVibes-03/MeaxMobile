@@ -1,0 +1,305 @@
+﻿<Window x:Class="MeaxMobile.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="MeaxMobile"
+        WindowState="Maximized"
+        WindowStyle="SingleBorderWindow"
+        Background="{StaticResource BackgroundBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="SidebarColumn" Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ══════════════════════════════════════
+             SIDEBAR
+        ══════════════════════════════════════ -->
+        <Border Grid.Column="0"
+                Background="{StaticResource PrimaryBrush}"
+                ClipToBounds="True">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="64"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="60"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <Border Grid.Row="0"
+                        Background="{StaticResource PrimaryDarkBrush}"
+                        Padding="10,0">
+                    <DockPanel VerticalAlignment="Center">
+                        <Button Style="{StaticResource HamburgerStyle}"
+                                Content="☰"
+                                Click="ToggleSidebar_Click"
+                                DockPanel.Dock="Left"/>
+                        <TextBlock x:Name="AppTitle"
+                                   Text="MeaxMobile"
+                                   Foreground="{StaticResource TextWhiteBrush}"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"
+                                   Margin="10,0,0,0"/>
+                    </DockPanel>
+                </Border>
+
+                <!-- Menú -->
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,12,0,0">
+
+                        <Button x:Name="BtnProduccion"
+                                Style="{StaticResource MenuButtonStyle}"
+                                Click="BtnProduccion_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🏭" FontSize="16"
+                                           VerticalAlignment="Center" Width="26"/>
+                                <TextBlock x:Name="LblProduccion"
+                                           Text="Producción"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="BtnIngenieria"
+                                Style="{StaticResource MenuButtonStyle}"
+                                Click="BtnIngenieria_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⚙️" FontSize="16"
+                                           VerticalAlignment="Center" Width="26"/>
+                                <TextBlock x:Name="LblIngenieria"
+                                           Text="Ingeniería"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="BtnCalidad"
+                                Style="{StaticResource MenuButtonStyle}"
+                                Click="BtnCalidad_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="✅" FontSize="16"
+                                           VerticalAlignment="Center" Width="26"/>
+                                <TextBlock x:Name="LblCalidad"
+                                           Text="Calidad"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="BtnMejora"
+                                Style="{StaticResource MenuButtonStyle}"
+                                Click="BtnMejora_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📈" FontSize="16"
+                                           VerticalAlignment="Center" Width="26"/>
+                                <TextBlock x:Name="LblMejora"
+                                           Text="Mejora Continua"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="BtnRH"
+                                Style="{StaticResource MenuButtonStyle}"
+                                Click="BtnRH_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="👥" FontSize="16"
+                                           VerticalAlignment="Center" Width="26"/>
+                                <TextBlock x:Name="LblRH"
+                                           Text="Recursos Humanos"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Separator Style="{StaticResource MenuSeparatorStyle}"/>
+
+                        <Button x:Name="BtnConfiguracion"
+                                Style="{StaticResource MenuButtonStyle}"
+                                Click="BtnConfiguracion_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⚙" FontSize="16"
+                                           VerticalAlignment="Center" Width="26"/>
+                                <TextBlock x:Name="LblConfiguracion"
+                                           Text="Configuración"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- ══ Panel login desplegable (Row="2", encima del footer) ══ -->
+                <Border x:Name="PanelLoginDesplegable"
+                        Grid.Row="2"
+                        Background="#0A1E30"
+                        Padding="16,14"
+                        Visibility="Collapsed">
+                    <StackPanel>
+
+                        <!-- Sin sesión -->
+                        <StackPanel x:Name="PanelFormLogin" Visibility="Visible">
+                            <TextBlock Text="Iniciar sesión"
+                                       Foreground="{StaticResource TextLightBrush}"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,10"/>
+                            <TextBox x:Name="TxtEmpleado"
+                                     Height="32"
+                                     FontSize="12"
+                                     Padding="8,4"
+                                     Background="#1E3A5F"
+                                     Foreground="White"
+                                     CaretBrush="White"
+                                     BorderBrush="{StaticResource AccentLightBrush}"
+                                     BorderThickness="1"
+                                     VerticalContentAlignment="Center"
+                                     KeyDown="TxtEmpleado_KeyDown"/>
+                            <TextBlock Text="Número de empleado"
+                                       Foreground="{StaticResource AccentLightBrush}"
+                                       FontSize="10"
+                                       Margin="2,3,0,10"/>
+                            <Button Content="Entrar"
+                                    Height="30"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    Click="BtnEntrar_Click"
+                                    Style="{StaticResource LoginButtonStyle}"/>
+                            <TextBlock x:Name="LblLoginError"
+                                       Text="Número no encontrado"
+                                       Foreground="#E74C3C"
+                                       FontSize="10"
+                                       Margin="0,6,0,0"
+                                       HorizontalAlignment="Center"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
+
+                        <!-- Con sesión -->
+                        <StackPanel x:Name="PanelInfoSesion" Visibility="Collapsed">
+                            <TextBlock x:Name="LblNombreUsuario"
+                                       Foreground="White"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="LblNumEmpleado"
+                                       Foreground="{StaticResource AccentLightBrush}"
+                                       FontSize="11"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,2,0,12"/>
+                            <Button Content="Cerrar sesión"
+                                    Height="28"
+                                    FontSize="11"
+                                    Click="BtnSalir_Click"
+                                    Style="{StaticResource LoginButtonStyle}"/>
+                        </StackPanel>
+
+                    </StackPanel>
+                </Border>
+
+                <!-- ══ Footer con botón de avatar ══ -->
+                <Border Grid.Row="3"
+                        Background="{StaticResource PrimaryDarkBrush}"
+                        Padding="12,0">
+                    <DockPanel VerticalAlignment="Center">
+
+                        <!-- Botón avatar clickeable -->
+                        <Button x:Name="BtnToggleLogin"
+                                DockPanel.Dock="Left"
+                                Width="38" Height="38"
+                                Cursor="Hand"
+                                Click="BtnToggleLogin_Click"
+                                ToolTip="Iniciar sesión">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="avatarBorder"
+                                            Width="38" Height="38"
+                                            CornerRadius="19"
+                                            Background="#1E3A5F">
+                                        <TextBlock x:Name="AvatarInicial"
+                                                   Text="👤"
+                                                   FontSize="17"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="White"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="avatarBorder"
+                                                    Property="Background"
+                                                    Value="{StaticResource AccentBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <!-- Nombre si está logueado y sidebar abierta -->
+                        <StackPanel x:Name="FooterUserInfo"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Visibility="Collapsed">
+                            <TextBlock x:Name="FooterNombre"
+                                       Foreground="White"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"/>
+                            <TextBlock x:Name="FooterVersion"
+                                       Text="v1.0.0"
+                                       Foreground="{StaticResource AccentLightBrush}"
+                                       FontSize="10"/>
+                        </StackPanel>
+
+                        <!-- Solo versión si no hay sesión y sidebar abierta -->
+                        <TextBlock x:Name="FooterVersionSolo"
+                                   Text="v1.0.0"
+                                   Foreground="{StaticResource AccentLightBrush}"
+                                   FontSize="10"
+                                   Margin="10,0,0,0"
+                                   VerticalAlignment="Center"/>
+
+                    </DockPanel>
+                </Border>
+
+            </Grid>
+        </Border>
+
+        <!-- ══════════════════════════════════════
+             ÁREA PRINCIPAL
+        ══════════════════════════════════════ -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="64"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- TopBar -->
+            <Border Grid.Row="0"
+                    Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,0,0,1">
+                <DockPanel Margin="20,0" VerticalAlignment="Center">
+                    <Button x:Name="HamburgerWhenHidden"
+                            Style="{StaticResource HamburgerStyle}"
+                            Foreground="{StaticResource TextDarkBrush}"
+                            Content="☰"
+                            Click="ToggleSidebar_Click"
+                            DockPanel.Dock="Left"
+                            Visibility="Collapsed"/>
+                    <TextBlock x:Name="PageTitle"
+                               Text="Producción"
+                               Foreground="{StaticResource TextDarkBrush}"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"
+                               Margin="10,0,0,0"/>
+                </DockPanel>
+            </Border>
+
+            <!-- Contenido dinámico -->
+            <ContentControl x:Name="MainContent"
+                            Grid.Row="1"
+                            Margin="24"/>
+        </Grid>
+
+    </Grid>
+</Window>

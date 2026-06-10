@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="MeaxMobile.Presentation.Views.Calidad.CalidadView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Selecciona un módulo"
+                   Foreground="{StaticResource AccentLightBrush}"
+                   FontSize="13"
+                   Margin="4,0,0,20"/>
+
+        <WrapPanel Grid.Row="1" Orientation="Horizontal"
+                   HorizontalAlignment="Left" VerticalAlignment="Top">
+
+            <Button Click="BtnDuRealTime_Click" Style="{StaticResource ModuleCardStyle}">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="📡" FontSize="42" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Du Real Time" FontSize="14" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                    <TextBlock Text="Monitoreo en vivo" FontSize="11"
+                               HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Button>
+
+            <Button Click="BtnScrapV_Click" Style="{StaticResource ModuleCardStyle}">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="🗑️" FontSize="42" HorizontalAlignment="Center"/>
+                    <TextBlock Text="SCRAP-V" FontSize="14" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                    <TextBlock Text="Scrap visual" FontSize="11"
+                               HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Button>
+
+            <Button Click="BtnScrapR_Click" Style="{StaticResource ModuleCardStyle}">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="📋" FontSize="42" HorizontalAlignment="Center"/>
+                    <TextBlock Text="SCRAP-R" FontSize="14" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                    <TextBlock Text="Scrap reportado" FontSize="11"
+                               HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Button>
+
+            <Button Click="BtnEtiquetado_Click" Style="{StaticResource ModuleCardStyle}">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="🏷️" FontSize="42" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Etiquetado" FontSize="14" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                    <TextBlock Text="Control de etiquetas" FontSize="11"
+                               HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Button>
+
+        </WrapPanel>
+    </Grid>
+</UserControl>

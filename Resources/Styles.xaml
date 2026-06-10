@@ -1,0 +1,243 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Resources/Colors.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- ══════════════════════════════════════
+         BOTÓN MENÚ NORMAL
+    ══════════════════════════════════════ -->
+    <Style x:Key="MenuButtonStyle" TargetType="Button">
+        <Setter Property="Background"               Value="Transparent"/>
+        <Setter Property="Foreground"               Value="{StaticResource TextLightBrush}"/>
+        <Setter Property="BorderThickness"          Value="0"/>
+        <Setter Property="FontSize"                 Value="14"/>
+        <Setter Property="FontWeight"               Value="Normal"/>
+        <Setter Property="Cursor"                   Value="Hand"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="8"
+                            Margin="8,2"
+                            Padding="12,10">
+                        <ContentPresenter HorizontalAlignment="Left"
+                                          VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border"
+                                    Property="Background"
+                                    Value="{StaticResource PrimaryHoverBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ══════════════════════════════════════
+         BOTÓN MENÚ ACTIVO
+    ══════════════════════════════════════ -->
+    <Style x:Key="MenuButtonActiveStyle" TargetType="Button"
+           BasedOn="{StaticResource MenuButtonStyle}">
+        <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextWhiteBrush}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- ══════════════════════════════════════
+         BOTÓN HAMBURGUESA
+    ══════════════════════════════════════ -->
+    <Style x:Key="HamburgerStyle" TargetType="Button">
+        <Setter Property="Background"      Value="Transparent"/>
+        <Setter Property="Foreground"      Value="{StaticResource TextWhiteBrush}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="FontSize"        Value="22"/>
+        <Setter Property="Cursor"          Value="Hand"/>
+        <Setter Property="Width"           Value="44"/>
+        <Setter Property="Height"          Value="44"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="hborder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="8">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="hborder"
+                                    Property="Background"
+                                    Value="{StaticResource PrimaryHoverBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ══════════════════════════════════════
+         SEPARADOR DE MENÚ
+    ══════════════════════════════════════ -->
+    <Style x:Key="MenuSeparatorStyle" TargetType="Separator">
+        <Setter Property="Background" Value="{StaticResource DividerBrush}"/>
+        <Setter Property="Margin"     Value="16,8"/>
+    </Style>
+
+    <!-- ══════════════════════════════════════
+     TARJETA DE MÓDULO
+══════════════════════════════════════ -->
+    <Style x:Key="ModuleCardStyle" TargetType="Button">
+        <Setter Property="Background"      Value="{StaticResource SurfaceBrush}"/>
+        <Setter Property="Foreground"      Value="{StaticResource TextDarkBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush"     Value="{StaticResource BorderBrush}"/>
+        <Setter Property="Width"           Value="160"/>
+        <Setter Property="Height"          Value="160"/>
+        <Setter Property="Margin"          Value="0,0,16,16"/>
+        <Setter Property="Cursor"          Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="card"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="12">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="card" Property="Background"
+                                Value="{StaticResource AccentBrush}"/>
+                            <Setter TargetName="card" Property="BorderBrush"
+                                Value="{StaticResource AccentBrush}"/>
+                            <Setter Property="Foreground"
+                                Value="{StaticResource TextWhiteBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="card" Property="Background"
+                                Value="{StaticResource PrimaryBrush}"/>
+                            <Setter TargetName="card" Property="BorderBrush"
+                                Value="{StaticResource PrimaryBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ══════════════════════════════════════
+     BOTÓN LOGIN
+══════════════════════════════════════ -->
+    <Style x:Key="LoginButtonStyle" TargetType="Button">
+        <Setter Property="Background"      Value="{StaticResource AccentBrush}"/>
+        <Setter Property="Foreground"      Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="FontWeight"      Value="SemiBold"/>
+        <Setter Property="Cursor"          Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="btnBorder"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="4"
+                        Padding="8,3">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="btnBorder"
+                                Property="Background"
+                                Value="{StaticResource PrimaryHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="btnBorder"
+                                Property="Background"
+                                Value="{StaticResource PrimaryDarkBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- ════════════════════════
+     RADIO BUTTON FILTRO
+════════════════════════ -->
+    <Style x:Key="FilterRadioStyle" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource TextDarkBrush}"/>
+        <Setter Property="FontSize"   Value="13"/>
+        <Setter Property="Cursor"     Value="Hand"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ════════════════════════
+     COMBOBOX FILTRO
+════════════════════════ -->
+    <Style x:Key="FilterComboStyle" TargetType="ComboBox">
+        <Setter Property="FontSize"   Value="12"/>
+        <Setter Property="Padding"    Value="6,4"/>
+        <Setter Property="Background" Value="{StaticResource BackgroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+    </Style>
+
+    <!-- ════════════════════════
+     DATEPICKER FILTRO
+════════════════════════ -->
+    <Style x:Key="FilterDateStyle" TargetType="DatePicker">
+        <Setter Property="FontSize"   Value="12"/>
+        <Setter Property="Background" Value="{StaticResource BackgroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+    </Style>
+
+    <!-- ════════════════════════
+     BOTÓN MODO (PPH/MDW/Conteo)
+════════════════════════ -->
+    <Style x:Key="ModeButtonStyle" TargetType="Button">
+        <Setter Property="Background"      Value="{StaticResource BackgroundBrush}"/>
+        <Setter Property="Foreground"      Value="{StaticResource TextDarkBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush"     Value="{StaticResource BorderBrush}"/>
+        <Setter Property="FontSize"        Value="12"/>
+        <Setter Property="Padding"         Value="8,8"/>
+        <Setter Property="Cursor"          Value="Hand"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="b"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="6" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="b" Property="Background"
+                                Value="{StaticResource PrimaryHoverBrush}"/>
+                            <Setter Property="Foreground"
+                                Value="White"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ModeButtonActiveStyle" TargetType="Button"
+       BasedOn="{StaticResource ModeButtonStyle}">
+        <Setter Property="Background"  Value="{StaticResource AccentBrush}"/>
+        <Setter Property="Foreground"  Value="White"/>
+        <Setter Property="FontWeight"  Value="SemiBold"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+    </Style>
+
+</ResourceDictionary>
